@@ -30,8 +30,10 @@ def output_dir() -> Path:
 def main() -> None:
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
+    # Normalise whitespace so the output is exactly one clean line.
+    text = " ".join(LINE.split())
     # No trailing newline: the file holds exactly the one line, 130 chars.
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+    (out / "entry.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
